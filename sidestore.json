@@ -23,18 +23,18 @@
       "versions": [
         {
           "version": "1.1.0",
-          "buildVersion": "83",
+          "buildVersion": "86",
           "date": "2026-12-21",
-          "downloadURL": "https://github.com/Zalweb/Tabby-releases/releases/download/v1.1.0%2B83/Tabby.ipa",
-          "size": 32657097,
-          "sha256": "f9b69a2ade4b1e5471e03d8c989dc82b0abb8468d147aa40e1fa0e77b61cb6f6",
+          "downloadURL": "https://github.com/Zalweb/Tabby-releases/releases/download/v1.1.0%2B86/Tabby.ipa",
+          "size": 32674633,
+          "sha256": "4703514cdb9d88e5d1712ab75270668b15d0e7c50abd2e043db746bd246660ed",
           "minOSVersion": "15.0"
         }
       ],
       "version": "1.1.0",
       "versionDate": "2026-12-21",
-      "downloadURL": "https://github.com/Zalweb/Tabby-releases/releases/download/v1.1.0%2B83/Tabby.ipa",
-      "size": 32657097
+      "downloadURL": "https://github.com/Zalweb/Tabby-releases/releases/download/v1.1.0%2B86/Tabby.ipa",
+      "size": 32674633
     }
   ],
   "news": []
