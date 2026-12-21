@@ -1,0 +1,39 @@
+name: Refresh SideStore source
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  schedule:
+    # Also catch promotions and assets attached after publication.
+    - cron: '27 3,15 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sidestore-feed
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - name: Test and generate the feed
+        run: |
+          python3 -B -m unittest discover -s .github/feed
+          python3 -B .github/feed/generate.py
+      - name: Publish verified changes
+        run: |
+          git add -- sidestore.json
+          if git diff --cached --quiet; then
+            echo "SideStore is current."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore(ios): refresh SideStore source' -- sidestore.json
+          git push origin HEAD:main

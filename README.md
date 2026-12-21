@@ -10,3 +10,15 @@ Official public distribution repository and web home for [Tabby](https://tabby-w
 
 ## Website
 The source files in this repository power the public Tabby landing page deployed to Vercel.
+
+## SideStore on iPhone
+
+After [setting up SideStore](https://docs.sidestore.io/docs/installation/prerequisites), connect to Wi-Fi and LocalDevVPN. Open Sources, tap + and paste the [Tabby source URL](https://raw.githubusercontent.com/Zalweb/Tabby-releases/main/sidestore.json).
+
+```
+https://raw.githubusercontent.com/Zalweb/Tabby-releases/main/sidestore.json
+```
+
+Add the source and install Tabby. Check My Apps for updates and refresh both SideStore and Tabby before their signing periods expire. Refreshing renews a signature. Tap Update to install a newer release.
+
+The [feed workflow](https://github.com/Zalweb/Tabby-releases/actions/workflows/sidestore.yml) checks the latest public IPA on publication, twice daily and on manual runs. It checks the download URL, size, digest, bundle ID and version against the release, then reads the app permissions from the IPA. A failed check leaves the existing source intact.

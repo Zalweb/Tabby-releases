@@ -1,0 +1,41 @@
+{
+  "name": "Tabby",
+  "identifier": "com.zalweb.tabby.source",
+  "sourceURL": "https://raw.githubusercontent.com/Zalweb/Tabby-releases/main/sidestore.json",
+  "iconURL": "https://raw.githubusercontent.com/Zalweb/Tabby-releases/main/assets/tabby-launcher.png",
+  "apps": [
+    {
+      "name": "Tabby",
+      "bundleIdentifier": "com.zalweb.tabby",
+      "developerName": "Zalweb",
+      "subtitle": "Keep tabs. Settle up.",
+      "localizedDescription": "Split expenses with friends, track shared balances and record payments in Philippine pesos.",
+      "iconURL": "https://raw.githubusercontent.com/Zalweb/Tabby-releases/main/assets/tabby-launcher.png",
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSCameraUsageDescription": "Tabby uses the camera to scan and upload QR codes, payment receipts, and profile photos.",
+          "NSFaceIDUsageDescription": "Tabby uses Face ID to securely authenticate and protect your financial tabs.",
+          "NSPhotoLibraryAddUsageDescription": "Tabby saves a receiving QR image to Photos only when you choose to save it.",
+          "NSPhotoLibraryUsageDescription": "Tabby accesses your photo library to let you upload QR codes, payment receipts, and profile photos."
+        }
+      },
+      "versions": [
+        {
+          "version": "1.1.0",
+          "buildVersion": "83",
+          "date": "2026-12-21",
+          "downloadURL": "https://github.com/Zalweb/Tabby-releases/releases/download/v1.1.0%2B83/Tabby.ipa",
+          "size": 32657097,
+          "sha256": "f9b69a2ade4b1e5471e03d8c989dc82b0abb8468d147aa40e1fa0e77b61cb6f6",
+          "minOSVersion": "15.0"
+        }
+      ],
+      "version": "1.1.0",
+      "versionDate": "2026-12-21",
+      "downloadURL": "https://github.com/Zalweb/Tabby-releases/releases/download/v1.1.0%2B83/Tabby.ipa",
+      "size": 32657097
+    }
+  ],
+  "news": []
+}
