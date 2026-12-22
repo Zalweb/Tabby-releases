@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.zalweb.tabby",
+      "sha256_cert_fingerprints": ["48:67:D9:2F:6E:3D:81:42:23:13:40:49:EE:B7:B6:10:75:11:31:C8:78:84:4E:EB:39:03:7E:C7:48:85:E8:5A"]
+    }
+  }
+]
