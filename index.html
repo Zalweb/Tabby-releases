@@ -11,13 +11,13 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tabby — Keep tabs. Settle up.">
   <meta property="og:description" content="One running tab per friendship. Split in centavos, settle with proof through GCash, Maya, or QR Ph. Tabby never holds or moves your money.">
-  <meta property="og:image" content="assets/tabby-launcher.png">
+  <meta property="og:image" content="https://tabby-web-fawn.vercel.app/assets/tabby-launcher.png">
   <meta property="og:image:width" content="512">
   <meta property="og:image:height" content="512">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Tabby — Keep tabs. Settle up.">
   <meta name="twitter:description" content="A shared-expense tracker for Filipino barkadas, roommates, and friend groups.">
-  <meta name="twitter:image" content="assets/tabby-launcher.png">
+  <meta name="twitter:image" content="https://tabby-web-fawn.vercel.app/assets/tabby-launcher.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/tabby-launcher.png">
@@ -30,7 +30,21 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="styles.css">
-  <link rel="preload" as="image" href="assets/screens/home-light.png" fetchpriority="high">
+
+  <!-- Christmas runs from 1 December 2026 to 10 January 2027 in Philippine
+       time, the same dates as the app. It ends by itself. -->
+  <script>
+    (function () {
+      var now = Date.now();
+      var christmas = now >= Date.UTC(2026, 10, 30, 16) && now < Date.UTC(2027, 0, 10, 16);
+      if (christmas) document.documentElement.classList.add('is-christmas');
+      var screen = document.createElement('link');
+      screen.rel = 'preload';
+      screen.as = 'image';
+      screen.href = 'assets/screens/home-' + (christmas ? 'christmas' : 'light') + '.webp';
+      document.head.appendChild(screen);
+    })();
+  </script>
 
   <!-- Pinned GSAP/npm CDN dependencies; app.js initializes after DOMContentLoaded. -->
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous"></script>
@@ -85,7 +99,7 @@
         <div class="hero-copy reveal">
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Shared expenses for Filipino barkadas</p>
           <h1 class="hero-title">Keep tabs.<br><span class="title-pill">Settle up.</span></h1>
-          <p class="hero-lede">One running tab per friendship. Log what you shared, split it however you actually did, and settle with proof — through GCash, Maya, or QR Ph.</p>
+          <p class="hero-lede">One running tab per friendship. Type it in or scan the receipt, split it however you actually did, and settle with proof through GCash, Maya, or QR Ph.</p>
 
           <div class="hero-actions">
             <a href="https://github.com/Zalweb/Tabby-releases/releases/latest/download/Tabby.apk"
@@ -105,10 +119,10 @@
               </span>
             </a>
 
-            <a href="https://github.com/Zalweb/Tabby-releases/releases/latest/download/Tabby.ipa"
+            <a href="https://github.com/Zalweb/Tabby-releases/releases/download/v1.1.0%2B90/Tabby.ipa"
                class="store-badge store-badge-outline"
                data-role="ipa-download-btn"
-               aria-label="Download the Tabby iOS sideload build">
+               aria-label="Download the Tabby sideload build for iPhone">
               <span class="store-badge-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 3v11"></path>
@@ -117,8 +131,8 @@
                 </svg>
               </span>
               <span class="store-badge-text">
-                <strong>Download for iOS</strong>
-                <span>IPA · <span data-role="ipa-size">iOS sideload</span> · iOS 15+</span>
+                <strong>Download for iPhone</strong>
+                <span>IPA · <span data-role="ipa-version">1.1.0+90</span> · <span data-role="ipa-size">31.2 MB</span></span>
               </span>
             </a>
           </div>
@@ -144,7 +158,8 @@
         <div class="hero-art reveal reveal-delay-1">
           <div class="hero-glow" aria-hidden="true"></div>
           <div class="phone-frame hero-phone">
-            <img src="assets/screens/home-light.png" width="780" height="1688" alt="Tabby home screen showing a net balance, active tabs, confirmed payments, an upcoming reminder, and the floating navigation capsule." fetchpriority="high">
+            <img class="not-christmas" src="assets/screens/home-light.webp" width="780" height="1688" alt="Tabby Home with a balance ring, this week's payments, a reminder and recent activity." loading="lazy">
+            <img class="only-christmas" src="assets/screens/home-christmas.webp" width="780" height="1688" alt="Tabby Home with a balance ring, this week's payments, a reminder and recent activity, on frozen cards under falling snow." loading="lazy">
           </div>
         </div>
       </div>
@@ -164,7 +179,7 @@
         <div class="feature-grid">
           <article class="feature-card feature-card-cream reveal">
             <div class="feature-media">
-              <img class="feature-mascot feature-mascot-thinking" src="assets/mascot-thinking.png" width="640" height="640" alt="Tabby thinking beside a running tab" loading="lazy">
+              <img class="feature-mascot feature-mascot-thinking" src="assets/tabby/thinking.webp" width="640" height="640" alt="Tabby thinking about a running tab" loading="lazy">
             </div>
             <h3>One tab per friendship</h3>
             <p>Every friend and every group gets one running ledger. Balances, history, and reminders stay in one place instead of a dozen chat threads.</p>
@@ -177,20 +192,21 @@
 
           <article class="feature-card reveal reveal-delay-1">
             <div class="feature-media">
-              <img class="feature-mascot feature-mascot-notebook" src="assets/mascot-notebook.png" width="720" height="720" alt="Tabby holding a notebook and checking the split" loading="lazy">
+              <img class="feature-mascot feature-mascot-notebook" src="assets/tabby/notebook.webp" width="640" height="640" alt="Tabby holding a notebook" loading="lazy">
             </div>
             <h3>Split it how you shared it</h3>
-            <p>Split a bill evenly or set a custom amount for each person. Every share is stored as an integer number of centavos, so the math never drifts.</p>
+            <p>Split a bill evenly, set a custom amount for each person, or give each item on a receipt to whoever ordered it. Every share is stored as an integer number of centavos, so the math never drifts.</p>
             <ul class="tag-row">
               <li>Equal split</li>
               <li>Custom amounts</li>
+              <li>By item</li>
               <li>Centavo-exact</li>
             </ul>
           </article>
 
           <article class="feature-card feature-card-soft reveal reveal-delay-2">
             <div class="feature-media">
-              <img class="feature-mascot feature-mascot-celebrating" src="assets/mascot-celebrating.png" width="640" height="640" alt="Tabby celebrating a confirmed payment" loading="lazy">
+              <img class="feature-mascot feature-mascot-celebrating" src="assets/tabby/celebrating.webp" width="640" height="640" alt="Tabby celebrating a confirmed payment" loading="lazy">
             </div>
             <h3>Settle with proof</h3>
             <p>Save your GCash, Maya, or QR Ph details in your profile. Attach a receipt when you pay — and the tab only clears when the recipient confirms.</p>
@@ -238,36 +254,87 @@
         <div class="preview-panel reveal" id="preview">
           <div class="preview-head">
             <div>
-              <span class="preview-pill">New in latest release</span>
+              <span class="preview-pill">New in Tabby 1.1</span>
               <h3>What’s new in Tabby.</h3>
             </div>
-            <p>Included in the current public Android and iOS downloads below.</p>
+            <p>All in the Android app now. The iPhone app is on an older version and does not have everything here yet.</p>
           </div>
+
+          <aside class="frozen only-christmas" aria-labelledby="frozenTitle">
+            <img src="assets/tabby/outfit-gabi.webp" width="300" height="350" alt="Tabby in a knit sweater and beanie, holding a parol" loading="lazy">
+            <div>
+              <h4 id="frozenTitle">Tabby is frozen for Christmas</h4>
+              <p>Snow falls on Home and My Tabs, and your cards turn to ice until January 10. Payment and QR screens stay plain.</p>
+            </div>
+          </aside>
 
           <div class="preview-grid">
             <article class="preview-item">
-              <span class="preview-badge">New</span>
-              <h4>Built-in amount calculator</h4>
-              <p>Tap any peso amount to add, subtract, multiply, divide, or apply percentages before saving one centavo-exact total.</p>
+              <h4>Your balance at a glance</h4>
+              <p>Home shows what you are owed or owe as one ring, with a color for each open tab. Tap it to open My Tabs.</p>
             </article>
 
             <article class="preview-item">
-              <span class="preview-badge">New</span>
-              <h4>Conversation-style tab threads</h4>
-              <p>Read shared expenses as a thread, pick which group members share an entry, and log new costs from the bottom bar.</p>
+              <h4>Your week in one card</h4>
+              <p>See money received and paid from Monday to Sunday. Only confirmed payments count.</p>
             </article>
 
             <article class="preview-item">
-              <span class="preview-badge">New</span>
-              <h4>Floating capsule &amp; category totals</h4>
-              <p>Navigate with a scroll-away capsule dock and lower-right Add button, plus a Category breakdown sheet inside each tab.</p>
+              <h4>Scan a receipt</h4>
+              <p>Point the camera at a printed receipt and check the prices it read. Then split it equally or by item.</p>
             </article>
 
             <article class="preview-item">
-              <span class="preview-badge">New</span>
-              <h4>Swipeable intro &amp; live alerts</h4>
-              <p>Fresh installs open with a three-step mascot tour before Google sign-in, alongside real-time friend alerts and update checks.</p>
+              <h4>Add friends by QR or link</h4>
+              <p>Share your code or link from Profile. Your friend sees your profile first, then sends a request.</p>
             </article>
+
+            <article class="preview-item">
+              <h4>Pay with GCash</h4>
+              <p>Tabby copies the exact amount and opens GCash. The tab clears only after your friend confirms.</p>
+            </article>
+
+            <article class="preview-item">
+              <h4>Lock it if you want to</h4>
+              <p>Turn on a PIN, fingerprint or face unlock in Security. Tabby also works without one.</p>
+            </article>
+          </div>
+
+          <div class="outfits">
+            <div class="outfits-copy">
+              <h4>Dress up Tabby</h4>
+              <p>Tabby is now 3D. Mix hats, tops, shoes and more in My Tabby, then see the outfit across the app.</p>
+            </div>
+            <ul class="outfits-row">
+              <li class="only-christmas">
+                <img src="assets/tabby/outfit-noche.webp" width="300" height="350" alt="" loading="lazy">
+                <span>Noche Buena</span>
+              </li>
+              <li class="only-christmas">
+                <img src="assets/tabby/outfit-santa.webp" width="300" height="350" alt="" loading="lazy">
+                <span>Santa Tabby</span>
+              </li>
+              <li class="only-christmas">
+                <img src="assets/tabby/outfit-deer.webp" width="300" height="350" alt="" loading="lazy">
+                <span>Little reindeer</span>
+              </li>
+              <li>
+                <img src="assets/tabby/outfit-weekend.webp" width="300" height="350" alt="" loading="lazy">
+                <span>Weekend</span>
+              </li>
+              <li>
+                <img src="assets/tabby/outfit-rain.webp" width="300" height="350" alt="" loading="lazy">
+                <span>Rainy walk</span>
+              </li>
+              <li>
+                <img src="assets/tabby/outfit-cafe.webp" width="300" height="350" alt="" loading="lazy">
+                <span>Café morning</span>
+              </li>
+              <li>
+                <img src="assets/tabby/outfit-smart.webp" width="300" height="350" alt="" loading="lazy">
+                <span>Special day</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -281,7 +348,7 @@
             <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> A look inside</p>
             <h2 class="section-title">Warm, clear, and made for everyday use.</h2>
           </div>
-          <p class="section-lede">See Home, the built-in calculator, conversation-style tab threads, and the welcome flow across light and dark modes.</p>
+          <p class="section-lede">See Home, receipt splitting, a tab from start to finish, and night mode. Names and amounts are samples.</p>
         </div>
       </div>
 
@@ -289,62 +356,86 @@
         <div class="marquee-track">
           <div class="marquee-set">
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/home-light.png" width="780" height="1688" alt="Tabby home screen with net balance, tabs, reminders, and the floating navigation capsule"></div>
-              <figcaption>Home &amp; floating dock</figcaption>
+              <div class="phone-frame"><img src="assets/screens/home-light.webp" width="780" height="1688" alt="Tabby Home with the balance ring and week card" loading="lazy"></div>
+              <figcaption>Home</figcaption>
+            </figure>
+            <figure class="shot only-christmas">
+              <div class="phone-frame"><img src="assets/screens/home-christmas.webp" width="780" height="1688" alt="Tabby Home with frozen cards and falling snow" loading="lazy"></div>
+              <figcaption>Home at Christmas</figcaption>
             </figure>
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/calculator-light.png" width="780" height="1688" alt="Tabby amount calculator sheet over Create Tab with arithmetic keypad"></div>
+              <div class="phone-frame"><img src="assets/screens/receipt-light.webp" width="780" height="1688" alt="Receipt split where each item is given to the people who shared it" loading="lazy"></div>
+              <figcaption>Split a receipt by item</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone-frame"><img src="assets/screens/detail-light.webp" width="780" height="1688" alt="Group tab for a Siargao weekend with expenses and a confirmed payment" loading="lazy"></div>
+              <figcaption>A group tab</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone-frame"><img src="assets/screens/week-light.webp" width="780" height="1688" alt="Payments received and paid for each day of the week" loading="lazy"></div>
+              <figcaption>Your week</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone-frame"><img src="assets/screens/calculator-light.webp" width="780" height="1688" alt="Calculator adding 1250 and 300 before saving the amount" loading="lazy"></div>
               <figcaption>Amount calculator</figcaption>
             </figure>
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/detail-light.png" width="780" height="1688" alt="Tabby group tab detail with conversation-style history and pinned inline expense composer"></div>
-              <figcaption>Tab thread &amp; composer</figcaption>
+              <div class="phone-frame"><img src="assets/screens/tabs-light.webp" width="780" height="1688" alt="My Tabs with friends and groups and their balances" loading="lazy"></div>
+              <figcaption>My Tabs</figcaption>
             </figure>
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/tour-light.png" width="780" height="1688" alt="Tabby swipeable three-step mascot introduction before Google sign-in"></div>
-              <figcaption>Swipeable intro tour</figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/login-light.png" width="780" height="1688" alt="Tabby welcome screen with the mascot and Continue with Google"></div>
-              <figcaption>Welcome</figcaption>
-            </figure>
-            <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/home-dark.png" width="780" height="1688" alt="Tabby home screen in dark mode with floating navigation capsule"></div>
+              <div class="phone-frame"><img src="assets/screens/home-dark.webp" width="780" height="1688" alt="Tabby Home in dark mode" loading="lazy"></div>
               <figcaption>Night mode</figcaption>
             </figure>
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/detail-dark.png" width="780" height="1688" alt="Tabby ledger history and inline composer in dark mode"></div>
-              <figcaption>Tab thread, dark</figcaption>
+              <div class="phone-frame"><img src="assets/screens/detail-dark.webp" width="780" height="1688" alt="Group tab in dark mode" loading="lazy"></div>
+              <figcaption>A group tab, night mode</figcaption>
             </figure>
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/login-dark.png" width="780" height="1688" alt="Tabby welcome screen in dark mode"></div>
-              <figcaption>Welcome, dark</figcaption>
+              <div class="phone-frame"><img src="assets/screens/login-light.webp" width="780" height="1688" alt="Tabby welcome screen with Continue with Google" loading="lazy"></div>
+              <figcaption>Welcome</figcaption>
             </figure>
           </div>
           <div class="marquee-set" aria-hidden="true">
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/home-light.png" width="780" height="1688" alt=""></div>
+              <div class="phone-frame"><img src="assets/screens/home-light.webp" width="780" height="1688" alt="" loading="lazy"></div>
+              <figcaption>Home</figcaption>
+            </figure>
+            <figure class="shot only-christmas">
+              <div class="phone-frame"><img src="assets/screens/home-christmas.webp" width="780" height="1688" alt="" loading="lazy"></div>
+              <figcaption>Home at Christmas</figcaption>
             </figure>
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/calculator-light.png" width="780" height="1688" alt=""></div>
+              <div class="phone-frame"><img src="assets/screens/receipt-light.webp" width="780" height="1688" alt="" loading="lazy"></div>
+              <figcaption>Split a receipt by item</figcaption>
             </figure>
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/detail-light.png" width="780" height="1688" alt=""></div>
+              <div class="phone-frame"><img src="assets/screens/detail-light.webp" width="780" height="1688" alt="" loading="lazy"></div>
+              <figcaption>A group tab</figcaption>
             </figure>
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/tour-light.png" width="780" height="1688" alt=""></div>
+              <div class="phone-frame"><img src="assets/screens/week-light.webp" width="780" height="1688" alt="" loading="lazy"></div>
+              <figcaption>Your week</figcaption>
             </figure>
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/login-light.png" width="780" height="1688" alt=""></div>
+              <div class="phone-frame"><img src="assets/screens/calculator-light.webp" width="780" height="1688" alt="" loading="lazy"></div>
+              <figcaption>Amount calculator</figcaption>
             </figure>
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/home-dark.png" width="780" height="1688" alt=""></div>
+              <div class="phone-frame"><img src="assets/screens/tabs-light.webp" width="780" height="1688" alt="" loading="lazy"></div>
+              <figcaption>My Tabs</figcaption>
             </figure>
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/detail-dark.png" width="780" height="1688" alt=""></div>
+              <div class="phone-frame"><img src="assets/screens/home-dark.webp" width="780" height="1688" alt="" loading="lazy"></div>
+              <figcaption>Night mode</figcaption>
             </figure>
             <figure class="shot">
-              <div class="phone-frame"><img src="assets/screens/login-dark.png" width="780" height="1688" alt=""></div>
+              <div class="phone-frame"><img src="assets/screens/detail-dark.webp" width="780" height="1688" alt="" loading="lazy"></div>
+              <figcaption>A group tab, night mode</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="phone-frame"><img src="assets/screens/login-light.webp" width="780" height="1688" alt="" loading="lazy"></div>
+              <figcaption>Welcome</figcaption>
             </figure>
           </div>
         </div>
@@ -393,9 +484,9 @@
 
           <div class="showcase-art">
             <div class="phone-frame showcase-phone">
-              <img src="assets/screens/home-dark.png" width="780" height="1688" alt="Tabby home screen in dark mode" loading="lazy">
+              <img src="assets/screens/home-dark.webp" width="780" height="1688" alt="Tabby home screen in dark mode" loading="lazy">
             </div>
-            <img class="showcase-mascot" src="assets/mascot-waiting.png" width="640" height="640" alt="Tabby waiting patiently" loading="lazy">
+            <img class="showcase-mascot" src="assets/tabby/waiting.webp" width="640" height="640" alt="Tabby waiting patiently" loading="lazy">
           </div>
         </div>
 
@@ -503,7 +594,7 @@
 
           <details class="faq-card reveal">
             <summary>How do splits work?</summary>
-            <p>Split a bill equally, or enter a custom amount for each person. Tabby stores every amount as an integer number of centavos so totals stay exact.</p>
+            <p>Split a bill equally, enter a custom amount for each person, or scan a receipt and split it by item. Tabby stores every amount as an integer number of centavos so totals stay exact.</p>
           </details>
 
           <details class="faq-card reveal reveal-delay-1">
@@ -527,6 +618,16 @@
           </details>
 
           <details class="faq-card reveal reveal-delay-1">
+            <summary>How do I add a friend?</summary>
+            <p>Open Profile, then My QR Code. Let your friend scan it or send them the link. You can also add each other with a Tabby ID.</p>
+          </details>
+
+          <details class="faq-card reveal">
+            <summary>Is the iPhone app the same as Android?</summary>
+            <p>Not yet. The iPhone app is on version <span data-role="ipa-version">1.1.0+90</span> and is missing the newest features. Your tabs are the same on both.</p>
+          </details>
+
+          <details class="faq-card reveal reveal-delay-1">
             <summary>Is my data private?</summary>
             <p>Yes. Row-level security limits every record to you and the friends in that tab, and sensitive payment fields are encrypted in the database.</p>
           </details>
@@ -540,7 +641,7 @@
         <div class="download-card reveal">
           <div class="download-copy">
             <h2>Download Tabby</h2>
-            <p class="download-lede">Install the latest build on Android or iOS.</p>
+            <p class="download-lede">Already have Tabby on Android? Update inside the app, or install the APK over it. Your tabs stay.</p>
 
             <div class="download-actions">
               <a href="https://github.com/Zalweb/Tabby-releases/releases/latest/download/Tabby.apk"
@@ -560,10 +661,10 @@
                 </span>
               </a>
 
-              <a href="https://github.com/Zalweb/Tabby-releases/releases/latest/download/Tabby.ipa"
+              <a href="https://github.com/Zalweb/Tabby-releases/releases/download/v1.1.0%2B90/Tabby.ipa"
                  class="store-badge store-badge-ghostlight"
                  data-role="ipa-download-btn"
-                 aria-label="Download the Tabby iOS sideload build">
+                 aria-label="Download the Tabby sideload build for iPhone">
                 <span class="store-badge-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 3v11"></path>
@@ -572,13 +673,13 @@
                   </svg>
                 </span>
                 <span class="store-badge-text">
-                  <strong>Download for iOS</strong>
-                  <span>IPA · iOS 15+</span>
+                  <strong>Download for iPhone</strong>
+                  <span>IPA · <span data-role="ipa-version">1.1.0+90</span> · iOS 15+</span>
                 </span>
               </a>
             </div>
 
-            <p class="download-note">The iOS IPA is unsigned and requires AltStore or Sideloadly.</p>
+            <p class="download-note">The iPhone app is on version <span data-role="ipa-version">1.1.0+90</span> and can be behind Android. It is unsigned, so installing it needs SideStore, AltStore or Sideloadly.</p>
             <p class="download-meta">
               <span class="status-dot" aria-hidden="true"></span>
               <span data-role="live-status">Latest release downloads</span>
@@ -607,7 +708,7 @@
           </div>
 
           <div class="community-art">
-            <img src="assets/mascot-reminder.png" width="640" height="640" alt="Tabby pointing at an upcoming reminder" loading="lazy">
+            <img src="assets/tabby/reminder.webp" width="640" height="640" alt="Tabby pointing at an upcoming reminder" loading="lazy">
             <span class="pay-chip pay-chip-gcash">GCash</span>
             <span class="pay-chip pay-chip-maya">Maya</span>
             <span class="pay-chip pay-chip-qr">QR Ph</span>
@@ -642,9 +743,9 @@
         <div class="footer-col">
           <h3 class="footer-heading">Install</h3>
           <a href="https://github.com/Zalweb/Tabby-releases/releases/latest/download/Tabby.apk" data-role="apk-download-btn" download="Tabby.apk">Download APK</a>
-          <a href="https://github.com/Zalweb/Tabby-releases/releases/latest/download/Tabby.ipa" data-role="ipa-download-btn">Download IPA</a>
-          <a href="#download">Release notes</a>
-          <a href="https://github.com/Zalweb/Tabby-releases/releases/latest">All releases</a>
+          <a href="https://github.com/Zalweb/Tabby-releases/releases/download/v1.1.0%2B90/Tabby.ipa" data-role="ipa-download-btn">Download IPA</a>
+          <a href="https://github.com/Zalweb/Tabby-releases/releases/latest">Release notes</a>
+          <a href="https://github.com/Zalweb/Tabby-releases/releases">All releases</a>
         </div>
 
         <div class="footer-col">

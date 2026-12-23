@@ -5,7 +5,7 @@ Official public distribution repository and web home for [Tabby](https://tabby-w
 ## Downloads
 
 - [Android APK (Latest)](https://github.com/Zalweb/Tabby-releases/releases/latest/download/Tabby.apk)
-- [iOS Sideload IPA (Latest)](https://github.com/Zalweb/Tabby-releases/releases/latest/download/Tabby.ipa)
+- [iPhone sideload IPA (1.1.0+90)](https://github.com/Zalweb/Tabby-releases/releases/download/v1.1.0%2B90/Tabby.ipa)
 - [All Releases](https://github.com/Zalweb/Tabby-releases/releases)
 
 ## Website

@@ -1,8 +1,8 @@
 /**
  * Tabby — automated release sync, mobile navigation, and scroll reveal.
- * Fetches optional metadata for the latest published release from
- * Zalweb/Tabby and keeps the page's light interactions accessible. Download
- * buttons always use the stable URLs declared in the HTML.
+ * Reads the latest Android release from GitHub and the latest iPhone build
+ * from this site's verified SideStore source, because a release can ship for
+ * Android first. Without them the links and versions in the HTML still work.
  */
 
 (function () {
@@ -14,91 +14,57 @@
   const versionTags = document.querySelectorAll('[data-role="version-tag"]');
   const apkSizes = document.querySelectorAll('[data-role="apk-size"]');
   const ipaSizes = document.querySelectorAll('[data-role="ipa-size"]');
+  const ipaVersions = document.querySelectorAll('[data-role="ipa-version"]');
+  const ipaLinks = document.querySelectorAll('[data-role="ipa-download-btn"]');
   const liveStatusTexts = document.querySelectorAll('[data-role="live-status"]');
+
+  function setText(elements, text) {
+    elements.forEach((element) => {
+      element.textContent = text;
+    });
+  }
 
   function formatBytes(bytes) {
     if (!Number.isFinite(bytes) || bytes <= 0) return null;
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }
 
-  function applyReleaseData(release) {
-    const assets = release && Array.isArray(release.assets) ? release.assets : [];
-    const apkAsset = assets.find((asset) => asset && asset.name === 'Tabby.apk');
-    const ipaAsset = assets.find((asset) => asset && asset.name === 'Tabby.ipa');
-
-    // Only a complete stable-name pair describes the release that the
-    // canonical download buttons serve.
-    if (!apkAsset || !ipaAsset) return false;
-
-    const tagName = typeof release.tag_name === 'string' && release.tag_name.trim()
-      ? release.tag_name.trim()
-      : null;
-    const apkSizeText = formatBytes(apkAsset.size);
-    const ipaSizeText = formatBytes(ipaAsset.size);
-
-    if (tagName) {
-      versionTags.forEach((element) => {
-        element.textContent = tagName;
-      });
-      liveStatusTexts.forEach((element) => {
-        element.textContent = `Latest build: ${tagName} (Live)`;
-      });
-    } else {
-      liveStatusTexts.forEach((element) => {
-        element.textContent = 'Latest release downloads';
-      });
-    }
-
-    if (apkSizeText) {
-      apkSizes.forEach((element) => {
-        element.textContent = apkSizeText;
-      });
-    }
-
-    if (ipaSizeText) {
-      ipaSizes.forEach((element) => {
-        element.textContent = ipaSizeText;
-      });
-    }
-
-    return true;
+  async function fetchJson(url) {
+    const response = await fetch(url, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`${url} returned status ${response.status}`);
+    return response.json();
   }
 
-  function showLatestDownloads() {
-    versionTags.forEach((element) => {
-      element.textContent = 'Latest';
-    });
-    apkSizes.forEach((element) => {
-      element.textContent = 'Android app';
-    });
-    ipaSizes.forEach((element) => {
-      element.textContent = 'iOS sideload';
-    });
-    liveStatusTexts.forEach((element) => {
-      element.textContent = 'Latest release downloads';
-    });
-  }
-
-  async function fetchLatestRelease() {
-    liveStatusTexts.forEach((element) => {
-      element.textContent = 'Checking for latest build…';
-    });
-
+  async function showLatestAndroid() {
     try {
-      const response = await fetch(`${RELEASES_API_URL}?t=${Date.now()}`, {
-        headers: { Accept: 'application/vnd.github.v3+json' },
-        cache: 'no-store',
-      });
-      if (!response.ok) {
-        throw new Error(`Release API returned status ${response.status}`);
-      }
-      const release = await response.json();
-      if (!applyReleaseData(release)) {
-        showLatestDownloads();
-      }
+      const release = await fetchJson(RELEASES_API_URL);
+      const apk = (release.assets || []).find((asset) => asset.name === 'Tabby.apk');
+      const version = /^v(\d+\.\d+\.\d+\+\d+)$/.exec(release.tag_name || '');
+      if (!apk || !version) return;
+      setText(versionTags, version[1]);
+      setText(liveStatusTexts, `Latest Android version: ${version[1]}`);
+      const size = formatBytes(apk.size);
+      if (size) setText(apkSizes, size);
     } catch (error) {
-      console.warn('[Tabby] Release metadata unavailable; stable download URLs remain active.', error);
-      showLatestDownloads();
+      console.warn('[Tabby] Android release details are unavailable. The download link still works.', error);
+    }
+  }
+
+  async function showLatestIphone() {
+    try {
+      const source = await fetchJson('/sidestore.json');
+      const build = source.apps[0].versions[0];
+      const url = new URL(build.downloadURL);
+      if (url.origin !== 'https://github.com'
+        || !url.pathname.startsWith(`/${GITHUB_OWNER}/${GITHUB_REPO}/releases/download/`)) return;
+      ipaLinks.forEach((link) => {
+        link.href = url.href;
+      });
+      setText(ipaVersions, `${build.version}+${build.buildVersion}`);
+      const size = formatBytes(build.size);
+      if (size) setText(ipaSizes, size);
+    } catch (error) {
+      console.warn('[Tabby] iPhone release details are unavailable. The download link still works.', error);
     }
   }
 
@@ -401,7 +367,8 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    fetchLatestRelease();
+    showLatestAndroid();
+    showLatestIphone();
     setupMobileNav();
     setupHeaderState();
     setupRevealAnimations();
